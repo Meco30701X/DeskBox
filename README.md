@@ -12,12 +12,12 @@ English | [简体中文](README.zh-CN.md)
 > External pull requests are not being merged at this time — bug reports, ideas, and discussions are very welcome via Issues / Discussions. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [![CI](https://github.com/Tianyu199509/DeskBox/actions/workflows/ci.yml/badge.svg)](https://github.com/Tianyu199509/DeskBox/actions/workflows/ci.yml)
-[![Release 1.5.9](https://img.shields.io/badge/release-1.5.9-2563EB.svg)](https://github.com/Tianyu199509/DeskBox/releases/tag/v1.5.9)
+[![Release 1.5.9-meco.2](https://img.shields.io/badge/release-1.5.9--meco.2-2563EB.svg)](https://github.com/Meco30701X/DeskBox/releases/tag/v1.5.9-meco.2)
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%2F11-0078D4.svg)](#system-requirements)
 [![x64 and ARM64](https://img.shields.io/badge/architecture-x64%20%7C%20ARM64-5C2D91.svg)](#download)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Tianyu199509/DeskBox?style=flat&color=yellow)](https://github.com/Tianyu199509/DeskBox/stargazers)
-[![Downloads](https://img.shields.io/github/downloads/Tianyu199509/DeskBox/total?style=flat&color=brightgreen)](https://github.com/Tianyu199509/DeskBox/releases)
+[![Downloads](https://img.shields.io/github/downloads/Meco30701X/DeskBox/total?style=flat&color=brightgreen)](https://github.com/Meco30701X/DeskBox/releases)
 <a href="https://hellogithub.com/repository/Tianyu199509/DeskBox" target="_blank"><img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=f0cae3cb81f3496b9b6ead91194dc6f8&claim_uid=x4er8iQsXYT3aMN&theme=small" alt="Featured｜HelloGitHub" /></a>
 
 ![DeskBox Windows desktop organizer with file, todo, search, weather, and music widgets](docs/images/brand/readme-hero-1-3-7-dark-en.png)
@@ -46,16 +46,12 @@ All thirteen selectable languages share the same resource-key and formatting-pla
 
 ## Download
 
-DeskBox 1.5.9 is prepared for release. The [GitHub Releases](https://github.com/Tianyu199509/DeskBox/releases/tag/v1.5.9) download links below will become available after publication.
+The current Meco fork is **DeskBox 1.5.9-meco.2** for Windows x64, published in [this repository's GitHub Releases](https://github.com/Meco30701X/DeskBox/releases/latest).
 
-- [DeskBox 1.5.9 for x64](https://github.com/Tianyu199509/DeskBox/releases/download/v1.5.9/DeskBox_Setup_1.5.9_x64.exe), recommended for most Intel and AMD PCs.
-- [DeskBox 1.5.9 for ARM64](https://github.com/Tianyu199509/DeskBox/releases/download/v1.5.9/DeskBox_Setup_1.5.9_arm64.exe), recommended for Snapdragon, Surface Pro X, and other Windows on ARM PCs.
+- [DeskBox 1.5.9-meco.2 Windows x64 portable ZIP](https://github.com/Meco30701X/DeskBox/releases/download/v1.5.9-meco.2/DeskBox-1.5.9-meco.2-win-x64-portable.zip): extract it to any folder and run `DeskBox.exe`. The package is self-contained with its .NET and Windows App SDK runtime files and can be used offline. It is a portable build, not an installer.
+- [Original upstream releases](https://github.com/Tianyu199509/DeskBox/releases): upstream x64/ARM64 installers and source. Upstream installers do not include this fork's music-player changes.
 
-Both packages are Full Native AOT builds with the matching private Windows App Runtime 2.5.1, so they can install offline without downloading a separate .NET 10 or Windows App Runtime package.
-
-Every release publishes a matching `.sha256` sidecar for each installer. Code signing is integrated via SignPath: starting with the first release published after the production certificate is issued, installers are signed by the SignPath Foundation; until then, verify the hash before running an installer. See the [code signing policy](docs/code-signing.md) for details.
-
-> DeskBox itself installs for the current user by default.
+> The in-app update checker in this fork still points to the upstream project. Do not install an upstream update over the Meco fork, because it will replace the fork's music features. Download Meco fork updates manually from this repository's Releases page. See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## Features
 

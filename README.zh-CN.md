@@ -12,12 +12,12 @@
 > 目前暂不接受外部 PR 合并——欢迎通过 Issue / Discussion 提交 Bug、功能建议与技术讨论，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 [![CI](https://github.com/Tianyu199509/DeskBox/actions/workflows/ci.yml/badge.svg)](https://github.com/Tianyu199509/DeskBox/actions/workflows/ci.yml)
-[![1.5.9 版本](https://img.shields.io/badge/release-1.5.9-2563EB.svg)](https://github.com/Tianyu199509/DeskBox/releases/tag/v1.5.9)
+[![1.5.9-meco.2 版本](https://img.shields.io/badge/release-1.5.9--meco.2-2563EB.svg)](https://github.com/Meco30701X/DeskBox/releases/tag/v1.5.9-meco.2)
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%2F11-0078D4.svg)](#环境要求)
 [![x64 and ARM64](https://img.shields.io/badge/architecture-x64%20%7C%20ARM64-5C2D91.svg)](#下载)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Tianyu199509/DeskBox?style=flat&color=yellow)](https://github.com/Tianyu199509/DeskBox/stargazers)
-[![Downloads](https://img.shields.io/github/downloads/Tianyu199509/DeskBox/total?style=flat&color=brightgreen)](https://github.com/Tianyu199509/DeskBox/releases)
+[![Downloads](https://img.shields.io/github/downloads/Meco30701X/DeskBox/total?style=flat&color=brightgreen)](https://github.com/Meco30701X/DeskBox/releases)
 <a href="https://hellogithub.com/repository/Tianyu199509/DeskBox" target="_blank"><img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=f0cae3cb81f3496b9b6ead91194dc6f8&claim_uid=x4er8iQsXYT3aMN&theme=small" alt="Featured｜HelloGitHub" /></a>
 
 ![DeskBox Windows 桌面整理工具，包含文件、待办、搜索、天气和音乐格子](docs/images/brand/readme-hero-1-3-7-dark-zh-cn.png)
@@ -46,16 +46,12 @@ DeskBox 使用贴近 Windows 原生体验的材质，同时保留普通桌面文
 
 ## 下载
 
-DeskBox 1.5.9 已进入发版准备阶段。下方 [GitHub Releases](https://github.com/Tianyu199509/DeskBox/releases/tag/v1.5.9) 下载链接会在正式发布后生效。
+当前二开版本为 **DeskBox 1.5.9-meco.2（Windows x64 便携版）**，发布在[本仓库的 GitHub Releases](https://github.com/Meco30701X/DeskBox/releases/latest)。
 
-- [DeskBox 1.5.9 x64 安装包](https://github.com/Tianyu199509/DeskBox/releases/download/v1.5.9/DeskBox_Setup_1.5.9_x64.exe)，推荐大多数 Intel 和 AMD 电脑使用。
-- [DeskBox 1.5.9 ARM64 安装包](https://github.com/Tianyu199509/DeskBox/releases/download/v1.5.9/DeskBox_Setup_1.5.9_arm64.exe)，推荐骁龙、Surface Pro X 等 Windows on ARM 电脑使用。
+- [下载 DeskBox 1.5.9-meco.2 Windows x64 便携版 ZIP](https://github.com/Meco30701X/DeskBox/releases/download/v1.5.9-meco.2/DeskBox-1.5.9-meco.2-win-x64-portable.zip)：解压到任意文件夹后双击 `DeskBox.exe` 运行。压缩包已自带 .NET 与 Windows App SDK 运行时，可离线使用；它是便携版，不是安装程序。
+- [上游原项目发布页](https://github.com/Tianyu199509/DeskBox/releases)：提供上游原版 x64/ARM64 安装包与源码，但不包含本二开版的音乐播放器增强。
 
-两个安装包都是 Full Native AOT 构建，并内置对应架构的私有 Windows App Runtime 2.5.1，可离线安装，不需要另外下载 .NET 10 或 Windows App Runtime。
-
-每个安装包都提供同名的 `.sha256` 校验文件。代码签名已接入 SignPath：自生产证书签发后的首个发布版本起，安装包由 SignPath Foundation 签发；在此之前介意者请在运行前核对哈希。详见[代码签名策略](docs/code-signing.md)。
-
-> DeskBox 本体默认安装到当前用户目录。
+> 二开版应用内的“检查更新”仍然指向上游原项目。不要让上游更新覆盖二开版，否则会丢失网易云音乐等增强功能；请在本仓库的 Releases 页面手动下载二开版更新。版本说明见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 核心功能
 

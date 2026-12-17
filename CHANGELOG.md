@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.5.9-meco.2 - 2026-12-17
+
+### 二开版说明
+
+- 本次为当前 `main` 源码的重新构建发布，音乐格子功能代码与 `1.5.9-meco.1` 相同。
+- 发布 Windows x64 自包含便携包 `DeskBox-1.5.9-meco.2-win-x64-portable.zip`，内含 .NET 与 Windows App SDK 运行时，可离线使用。
+- README 的下载入口改为本仓库二开版 Release，并明确应用内更新仍指向上游，避免误装上游版本覆盖二开功能。
+- 保留二开版音乐功能：网易云音乐深度桥接（曲目信息、精确进度、播放/暂停、上一首/下一首、拖动进度、循环/随机），QQ音乐与酷狗音乐桌面识别和全局媒体键控制；保留网易云桥接读数与控制失效修复，以及移除会误点击页面的模拟鼠标 seek 兜底。
+
+### Re-release note (English)
+
+- Rebuilt and republished from the current `main` branch; the music-widget implementation is unchanged from `1.5.9-meco.1`.
+- Published a self-contained Windows x64 portable ZIP (`DeskBox-1.5.9-meco.2-win-x64-portable.zip`) with its .NET and Windows App SDK runtime files.
+- Updated README download links to this fork's releases and clarified that the in-app updater still targets upstream.
+- Retained the fork's music features: the NetEase CloudMusic deep bridge, desktop detection and global media-key control for QQMusic and KuGou Music, bridge reliability fixes, and removal of the simulated-mouse seek fallback that could navigate the NetEase page.
+
 ## 1.5.9 - 2026-10-23
 
 ### English
