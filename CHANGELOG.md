@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.9-meco.3 - 2026-12-21
+
+### 中文
+
+- 修复开机自动启动且“静默启动”开启时，启动初始化会把自动启动误判为外部交互激活，重新显示桌面格子并打开设置页面的问题。
+- 开机启动现在只清理待处理的通知、跳转列表和更新结果队列，不再执行“恢复全部格子并打开设置”的裸启动回退。
+- 普通手动启动仍正常打开程序页面；开机启动尚未完成时再次启动 DeskBox，也会按用户操作正常显示。
+
+### English
+
+- Fixed an issue where a logon launch with Silent startup enabled was mistaken for an external interactive activation, restoring desktop widgets and opening the Settings host.
+- Logon startup now only drains pending notification, jump-list, and update-result artifacts without running the bare-launch UI fallback.
+- Normal interactive launches, and a second launch while startup is still completing, continue to open the app UI.
+
 ## 1.5.9-meco.2 - 2026-12-17
 
 ### 二开版说明

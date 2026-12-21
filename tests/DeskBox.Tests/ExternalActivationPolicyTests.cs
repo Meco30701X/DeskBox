@@ -24,6 +24,23 @@ public sealed class ExternalActivationPolicyTests
         Assert.Equal(expected, ExternalActivationPolicy.DecideBareActivation(context));
     }
 
+    [Theory]
+    [InlineData(false, false, true)]
+    [InlineData(false, true, true)]
+    [InlineData(true, false, false)]
+    [InlineData(true, true, true)]
+    public void ShouldAllowBareActivationAfterInitialization_suppressesOnlyUnsignaledStartupLaunches(
+        bool isStartupLaunch,
+        bool activationSignaled,
+        bool expected)
+    {
+        Assert.Equal(
+            expected,
+            ExternalActivationPolicy.ShouldAllowBareActivationAfterInitialization(
+                isStartupLaunch,
+                activationSignaled));
+    }
+
     [Fact]
     public void ShouldCoalesceBareActivation_requiresAnOpenSettingsWindowAndPriorActivation()
     {
@@ -66,7 +83,7 @@ public sealed class ExternalActivationPolicyTests
         string source = File.ReadAllText(TestPaths.FromRepository("src/DeskBox/App.xaml.cs"));
         string handler = Slice(
             source,
-            "private async Task HandleExternalActivationAsync()",
+            "private async Task HandleExternalActivationAsync(bool allowBareFallback = true)",
             "private bool DrainPendingNativeNotificationActivations()");
 
         Assert.Contains("ExternalActivationPolicy.DecideBareActivation", handler, StringComparison.Ordinal);
@@ -75,6 +92,41 @@ public sealed class ExternalActivationPolicyTests
         Assert.Contains("Coalesced duplicate bare activation", handler, StringComparison.Ordinal);
         Assert.DoesNotContain("ShowWidgetAsync(", handler, StringComparison.Ordinal);
         Assert.DoesNotContain("FirstOrDefault(", handler, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void StartupInitialization_DrainsArtifactsWithoutBareUiFallbackOnLogonLaunch()
+    {
+        string source = File.ReadAllText(TestPaths.FromRepository("src/DeskBox/App.xaml.cs"));
+        string initialization = Slice(
+            source,
+            "private async Task CompleteExternalActivationInitializationAsync()",
+            "private async Task HandleExternalActivationAsync(bool allowBareFallback = true)");
+        string handler = Slice(
+            source,
+            "private async Task HandleExternalActivationAsync(bool allowBareFallback = true)",
+            "private bool DrainPendingNativeNotificationActivations()");
+
+        Assert.Contains(
+            "ExternalActivationPolicy.ShouldAllowBareActivationAfterInitialization",
+            initialization,
+            StringComparison.Ordinal);
+        Assert.Contains("isStartupLaunch: IsStartupMode", initialization, StringComparison.Ordinal);
+        Assert.Contains("activationSignaled: startupSignalPending", initialization, StringComparison.Ordinal);
+        Assert.Contains(
+            "await HandleExternalActivationAsync(bareActivationFallbackAllowed);",
+            initialization,
+            StringComparison.Ordinal);
+        Assert.Contains("allowBareFallbackForPass |= activationRequestedWhileBusy;", handler, StringComparison.Ordinal);
+
+        int suppressed = handler.IndexOf("if (!allowBareFallbackForPass)", StringComparison.Ordinal);
+        int decide = handler.IndexOf("ExternalActivationPolicy.DecideBareActivation", StringComparison.Ordinal);
+        int reveal = handler.IndexOf("WidgetManager.SetAllWidgetsVisibleAsync(true)", StringComparison.Ordinal);
+        int open = handler.IndexOf("OpenSettings();", StringComparison.Ordinal);
+        Assert.True(suppressed >= 0, "The activation drain must have an explicit bare-UI suppression gate.");
+        Assert.True(decide > suppressed, "Bare activation policy must only run after the suppression gate.");
+        Assert.True(reveal > decide, "Widgets must remain behind the bare activation decision.");
+        Assert.True(open > reveal, "Settings must remain behind the bare activation decision.");
     }
 
     [Fact]

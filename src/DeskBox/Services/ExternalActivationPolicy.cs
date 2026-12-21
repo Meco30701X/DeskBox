@@ -23,6 +23,19 @@ internal static class ExternalActivationPolicy
             : BareExternalActivationAction.OpenSettingsOnly;
     }
 
+    /// <summary>
+    /// Decides whether the startup activation drain may fall through to the
+    /// bare-launch UI. A logon launch is not user intent to show a window;
+    /// an interactive launch or a secondary launch that signaled this
+    /// instance while it was still starting is.
+    /// </summary>
+    public static bool ShouldAllowBareActivationAfterInitialization(
+        bool isStartupLaunch,
+        bool activationSignaled)
+    {
+        return !isStartupLaunch || activationSignaled;
+    }
+
     public static bool ShouldCoalesceBareActivation(
         DateTimeOffset? lastActivationAtUtc,
         DateTimeOffset currentActivationAtUtc,

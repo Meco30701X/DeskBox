@@ -12,7 +12,7 @@ English | [简体中文](README.zh-CN.md)
 > External pull requests are not being merged at this time — bug reports, ideas, and discussions are very welcome via Issues / Discussions. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [![CI](https://github.com/Tianyu199509/DeskBox/actions/workflows/ci.yml/badge.svg)](https://github.com/Tianyu199509/DeskBox/actions/workflows/ci.yml)
-[![Release 1.5.9-meco.2](https://img.shields.io/badge/release-1.5.9--meco.2-2563EB.svg)](https://github.com/Meco30701X/DeskBox/releases/tag/v1.5.9-meco.2)
+[![Release 1.5.9-meco.3](https://img.shields.io/badge/release-1.5.9--meco.3-2563EB.svg)](https://github.com/Meco30701X/DeskBox/releases/tag/v1.5.9-meco.3)
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%2F11-0078D4.svg)](#system-requirements)
 [![x64 and ARM64](https://img.shields.io/badge/architecture-x64%20%7C%20ARM64-5C2D91.svg)](#download)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
@@ -46,9 +46,9 @@ All thirteen selectable languages share the same resource-key and formatting-pla
 
 ## Download
 
-The current Meco fork is **DeskBox 1.5.9-meco.2** for Windows x64, published in [this repository's GitHub Releases](https://github.com/Meco30701X/DeskBox/releases/latest).
+The current Meco fork is **DeskBox 1.5.9-meco.3** for Windows x64, published in [this repository's GitHub Releases](https://github.com/Meco30701X/DeskBox/releases/latest).
 
-- [DeskBox 1.5.9-meco.2 Windows x64 portable ZIP](https://github.com/Meco30701X/DeskBox/releases/download/v1.5.9-meco.2/DeskBox-1.5.9-meco.2-win-x64-portable.zip): extract it to any folder and run `DeskBox.exe`. The package is self-contained with its .NET and Windows App SDK runtime files and can be used offline. It is a portable build, not an installer.
+- [DeskBox 1.5.9-meco.3 Windows x64 portable ZIP](https://github.com/Meco30701X/DeskBox/releases/download/v1.5.9-meco.3/DeskBox-1.5.9-meco.3-win-x64-portable.zip): extract it to any folder and run `DeskBox.exe`. The package is self-contained with its .NET and Windows App SDK runtime files and can be used offline. It is a portable build, not an installer.
 - [Original upstream releases](https://github.com/Tianyu199509/DeskBox/releases): upstream x64/ARM64 installers and source. Upstream installers do not include this fork's music-player changes.
 
 > The in-app update checker in this fork still points to the upstream project. Do not install an upstream update over the Meco fork, because it will replace the fork's music features. Download Meco fork updates manually from this repository's Releases page. See [CHANGELOG.md](CHANGELOG.md) for release notes.

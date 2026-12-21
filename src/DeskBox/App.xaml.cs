@@ -3763,25 +3763,21 @@ public partial class App : Application
             Log($"[Activation] Failed to inspect the startup activation event: {ex.Message}");
         }
 
+        bool bareActivationFallbackAllowed =
+            ExternalActivationPolicy.ShouldAllowBareActivationAfterInitialization(
+                isStartupLaunch: IsStartupMode,
+                activationSignaled: startupSignalPending);
+        Log(
+            $"[Activation] Initialization drain startupMode={IsStartupMode} " +
+            $"externalSignal={startupSignalPending} bareFallback={bareActivationFallbackAllowed}");
         try
         {
-            if (startupSignalPending)
-            {
-                await HandleExternalActivationAsync();
-            }
-            else
-            {
-                DrainPendingNativeNotificationActivations();
-                // Deep review R15 (F1 audit): a secondary instance writes the
-                // pending jump-list/update-result file and then sets the
-                // event; if the primary died in that window the signal died
-                // with it and the stale file survived. Without consuming it
-                // here, the next bare activation hours later replayed the
-                // stale argument (an unexpected toggle/open-storage).
-                // Running the same handler drains those files harmlessly —
-                // no event means no envelope work, just the file take.
-                await HandleExternalActivationAsync();
-            }
+            // The same handler drains durable artifacts left by a primary that
+            // died before forwarding its signal. A bare fallback is allowed
+            // only for an interactive launch or a secondary launch that
+            // actually signaled this instance; a logon startup must remain
+            // silent instead of opening Settings on its own.
+            await HandleExternalActivationAsync(bareActivationFallbackAllowed);
         }
         finally
         {
@@ -3789,7 +3785,7 @@ public partial class App : Application
         }
     }
 
-    private async Task HandleExternalActivationAsync()
+    private async Task HandleExternalActivationAsync(bool allowBareFallback = true)
     {
         // An activation racing shutdown would re-show windows the teardown
         // sequence just closed (it runs after the settings-window step has
@@ -3815,11 +3811,14 @@ public partial class App : Application
 
         _externalActivationHandling = true;
         Log("HandleExternalActivationAsync invoked");
+        bool allowBareFallbackForPass = allowBareFallback;
         try
         {
             do
             {
+                bool activationRequestedWhileBusy = _externalActivationRequestedWhileBusy;
                 _externalActivationRequestedWhileBusy = false;
+                allowBareFallbackForPass |= activationRequestedWhileBusy;
                 ScheduleExternalStateRecovery();
 
                 bool activationHandled = DrainPendingNativeNotificationActivations();
@@ -3848,6 +3847,14 @@ public partial class App : Application
                 if (activationHandled)
                 {
                     continue;
+                }
+
+                if (!allowBareFallbackForPass)
+                {
+                    Log(
+                        "[Activation] Initialization drain had no external activation; " +
+                        "bare UI fallback suppressed");
+                    break;
                 }
 
                 DateTimeOffset activationAtUtc = DateTimeOffset.UtcNow;
